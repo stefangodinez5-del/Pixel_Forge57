@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pixel Forge – Professional Web Design</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0b0f1a;
+      --surface: #111827;
+      --card: #161d2e;
+      --accent: #f97316;
+      --accent2: #fb923c;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(255,255,255,0.07);
+      --glow: rgba(249,115,22,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE ── */
+    body::before {
+      content:'';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 5vw;
+      background: rgba(11,15,26,0.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+
+    nav ul { list-style: none; display: flex; gap: 2.2rem; }
+    nav ul a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.9rem; font-weight: 500;
+      transition: color .2s;
+    }
+    nav ul a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--accent); color: #fff !important;
+      padding: .45rem 1.1rem; border-radius: 6px;
+      font-weight: 600 !important; font-size: 0.88rem !important;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--accent2) !important; color: #fff !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 7rem 5vw 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 40%, rgba(249,115,22,0.13) 0%, transparent 70%),
+        radial-gradient(ellipse 45% 40% at 20% 80%, rgba(249,115,22,0.06) 0%, transparent 60%);
+    }
+
+    /* grid lines */
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black, transparent);
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 820px; }
+
+    .badge {
+      display: inline-block;
+      background: rgba(249,115,22,0.12);
+      border: 1px solid rgba(249,115,22,0.3);
+      color: var(--accent);
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: .35rem 1rem; border-radius: 100px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .7s ease both;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      font-weight: 800; line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.4rem;
+      animation: fadeUp .7s .1s ease both;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      color: var(--muted); max-width: 560px; margin: 0 auto 2.5rem;
+      font-weight: 300;
+      animation: fadeUp .7s .2s ease both;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp .7s .3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      padding: .8rem 2rem; border-radius: 8px;
+      font-weight: 600; font-size: 1rem;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 0 28px rgba(249,115,22,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 36px rgba(249,115,22,0.5); }
+
+    .btn-ghost {
+      border: 1px solid var(--border); color: var(--text);
+      padding: .8rem 2rem; border-radius: 8px;
+      font-weight: 500; font-size: 1rem;
+      text-decoration: none;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+
+    .price-tag {
+      margin-top: 3rem;
+      display: inline-flex; align-items: baseline; gap: .4rem;
+      animation: fadeUp .7s .4s ease both;
+    }
+    .price-tag .amount {
+      font-family: 'Syne', sans-serif;
+      font-size: 3.5rem; font-weight: 800; color: var(--accent); line-height: 1;
+    }
+    .price-tag .label { color: var(--muted); font-size: 1rem; }
+
+    /* ── SECTIONS SHARED ── */
+    section { padding: 6rem 5vw; position: relative; z-index: 1; }
+
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: .6rem;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800; letter-spacing: -0.02em;
+      line-height: 1.15; margin-bottom: 1rem;
+    }
+
+    .section-sub { color: var(--muted); max-width: 520px; font-size: 1.05rem; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--surface); }
+
+    .services-header { text-align: center; margin-bottom: 3.5rem; }
+    .services-header .section-sub { margin: 0 auto; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 2rem;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(249,115,22,0.15);
+      border-color: rgba(249,115,22,0.25);
+    }
+
+    .service-icon {
+      width: 48px; height: 48px; border-radius: 10px;
+      background: rgba(249,115,22,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1.2rem;
+    }
+
+    .service-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      margin-bottom: .5rem;
+    }
+
+    .service-card p { color: var(--muted); font-size: .93rem; line-height: 1.65; }
+
+    /* ── PRICING ── */
+    #pricing { text-align: center; }
+
+    .pricing-card {
+      max-width: 480px; margin: 3rem auto 0;
+      background: var(--card);
+      border: 1px solid rgba(249,115,22,0.35);
+      border-radius: 20px; padding: 3rem 2.5rem;
+      box-shadow: 0 0 60px rgba(249,115,22,0.08), 0 30px 80px rgba(0,0,0,0.4);
+      position: relative; overflow: hidden;
+    }
+
+    .pricing-card::before {
+      content: 'BEST VALUE';
+      position: absolute; top: 1.2rem; right: -1.8rem;
+      background: var(--accent); color: #fff;
+      font-size: .65rem; font-weight: 700; letter-spacing: .1em;
+      padding: .3rem 2.5rem;
+      transform: rotate(35deg);
+    }
+
+    .pricing-amount {
+      font-family: 'Syne', sans-serif;
+      font-size: 4.5rem; font-weight: 800; color: var(--accent);
+      line-height: 1;
+    }
+    .pricing-period { color: var(--muted); font-size: .9rem; margin-bottom: 1.8rem; }
+
+    .pricing-features { list-style: none; text-align: left; margin-bottom: 2rem; }
+    .pricing-features li {
+      padding: .65rem 0; border-bottom: 1px solid var(--border);
+      font-size: .95rem; display: flex; align-items: center; gap: .8rem;
+    }
+    .pricing-features li:last-child { border-bottom: none; }
+    .pricing-features li::before { content: '✦'; color: var(--accent); font-size: .7rem; flex-shrink: 0; }
+
+    /* ── WHY US ── */
+    #why { background: var(--surface); }
+
+    .why-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: center; max-width: 1100px; margin: 0 auto;
+    }
+
+    .why-visual {
+      position: relative; height: 380px;
+      border-radius: 16px; overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .why-visual-inner {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* animated browser mockup */
+    .browser {
+      width: 82%; background: #0d1220;
+      border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .browser-bar {
+      background: #1a2235; padding: .6rem 1rem;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #ff5f57; }
+    .dot-y { background: #febc2e; }
+    .dot-g { background: #28c840; }
+    .browser-url {
+      flex: 1; background: var(--bg); border-radius: 4px;
+      padding: .2rem .7rem; font-size: .7rem; color: var(--muted);
+    }
+    .browser-body { padding: 1rem; }
+    .skeleton { background: rgba(255,255,255,0.06); border-radius: 4px; margin-bottom: .5rem; }
+    .sk-title { height: 14px; width: 60%; }
+    .sk-full { height: 9px; width: 100%; }
+    .sk-half { height: 9px; width: 70%; }
+    .sk-hero { height: 80px; width: 100%; border-radius: 8px; margin-bottom: .8rem;
+      background: linear-gradient(90deg, rgba(249,115,22,0.1), rgba(249,115,22,0.05), rgba(249,115,22,0.1));
+      animation: shimmer 2s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { opacity: .6; }
+      50% { opacity: 1; }
+    }
+
+    .why-list { list-style: none; margin-top: 1.8rem; }
+    .why-list li {
+      display: flex; gap: 1rem; margin-bottom: 1.4rem;
+    }
+    .why-num {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: 1.4rem; color: var(--accent); flex-shrink: 0; line-height: 1.2;
+    }
+    .why-list h4 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: .2rem; }
+    .why-list p { color: var(--muted); font-size: .93rem; }
+
+    /* ── CONTACT ── */
+    #contact { text-align: center; }
+
+    .contact-card {
+      max-width: 680px; margin: 3rem auto 0;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 3rem 2.5rem;
+    }
+
+    .contact-methods {
+      display: flex; gap: 1.5rem; justify-content: center;
+      flex-wrap: wrap; margin-top: 2rem;
+    }
+
+    .contact-item {
+      display: flex; align-items: center; gap: .75rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.5rem;
+      text-decoration: none; color: var(--text);
+      transition: border-color .2s, transform .2s;
+      flex: 1; min-width: 200px;
+    }
+    .contact-item:hover {
+      border-color: rgba(249,115,22,0.35);
+      transform: translateY(-3px);
+    }
+    .contact-icon {
+      width: 42px; height: 42px; border-radius: 8px;
+      background: rgba(249,115,22,0.12); display: flex;
+      align-items: center; justify-content: center; font-size: 1.2rem;
+    }
+    .contact-label { font-size: .75rem; color: var(--muted); margin-bottom: .1rem; }
+    .contact-value { font-weight: 600; font-size: .95rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 5vw; text-align: center;
+      color: var(--muted); font-size: .85rem;
+    }
+    footer span { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .why-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .why-visual { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#hero" class="logo">Pixel<span>Forge</span></a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="badge">🔥 Professional Web Design Studio</div>
+    <h1>We Build Websites<br>That <em>Actually Work</em></h1>
+    <p class="hero-sub">
+      Pixel Forge creates clean, fast, and beautiful websites for businesses of all sizes —
+      getting you online and looking great.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start Your Project</a>
+      <a href="#services" class="btn-ghost">See What We Do</a>
+    </div>
+    <div class="price-tag">
+      <span class="amount">$100</span>
+      <span class="label">flat rate per website — no hidden fees</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-label">What We Offer</div>
+    <h2>Everything You Need Online</h2>
+    <p class="section-sub">From concept to launch, we handle every pixel so you can focus on running your business.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🎨</div>
+      <h3>Custom Design</h3>
+      <p>Tailored layouts built around your brand identity — no cookie-cutter templates, every site is unique.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">⚡</div>
+      <h3>Fast & Responsive</h3>
+      <p>Sites that load lightning fast and look perfect on every device — phone, tablet, or desktop.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🔍</div>
+      <h3>SEO Ready</h3>
+      <p>Built with search engines in mind so your customers can actually find you on Google.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🛒</div>
+      <h3>Business Pages</h3>
+      <p>Landing pages, portfolios, service pages, and contact forms — whatever your business needs.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🔒</div>
+      <h3>Secure & Reliable</h3>
+      <p>SSL-ready and built to modern web standards so your visitors feel safe and confident.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🤝</div>
+      <h3>Personal Support</h3>
+      <p>Work directly with a real person — no corporate runaround, just friendly and fast communication.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section id="pricing">
+  <div class="reveal">
+    <div class="section-label">Transparent Pricing</div>
+    <h2>One Simple Price</h2>
+    <p class="section-sub" style="margin:0 auto;">No packages, no tiers, no surprises. Every website is $100 — period.</p>
+  </div>
+
+  <div class="pricing-card reveal">
+    <div class="pricing-amount">$100</div>
+    <div class="pricing-period">one-time payment per website</div>
+    <ul class="pricing-features">
+      <li>Custom-designed website</li>
+      <li>Mobile-responsive layout</li>
+      <li>Up to 5 pages (Home, About, Services, Contact + 1 more)</li>
+      <li>Contact form included</li>
+      <li>SEO-friendly structure</li>
+      <li>Fast load times optimized</li>
+      <li>Source files delivered to you</li>
+      <li>Revisions until you're happy</li>
+    </ul>
+    <a href="#contact" class="btn-primary" style="display:block; text-align:center;">
+      Order Your Website →
+    </a>
+  </div>
+</section>
+
+<!-- ── WHY US ── -->
+<section id="why">
+  <div class="why-grid">
+    <div class="why-visual reveal">
+      <div class="why-visual-inner">
+        <div class="browser">
+          <div class="browser-bar">
+            <div class="dot dot-r"></div>
+            <div class="dot dot-y"></div>
+            <div class="dot dot-g"></div>
+            <div class="browser-url">yourbusiness.com</div>
+          </div>
+          <div class="browser-body">
+            <div class="skeleton sk-hero"></div>
+            <div class="skeleton sk-title"></div>
+            <div class="skeleton sk-full"></div>
+            <div class="skeleton sk-half"></div>
+            <div class="skeleton sk-full" style="margin-top:.8rem; width:45%; height:28px; border-radius:6px; background:rgba(249,115,22,0.2);"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="section-label">Why Pixel Forge</div>
+      <h2>Built With Care,<br>Delivered Fast</h2>
+      <p class="section-sub">We keep things simple so you get a great website without the headaches.</p>
+
+      <ul class="why-list">
+        <li>
+          <div class="why-num">01</div>
+          <div>
+            <h4>Affordable Flat Rate</h4>
+            <p>$100 is all it costs. No hourly billing, no surprise invoices — just one clear price.</p>
+          </div>
+        </li>
+        <li>
+          <div class="why-num">02</div>
+          <div>
+            <h4>Quick Turnaround</h4>
+            <p>Most sites are ready within days, not weeks. Get online fast and start growing.</p>
+          </div>
+        </li>
+        <li>
+          <div class="why-num">03</div>
+          <div>
+            <h4>You Own It Completely</h4>
+            <p>The code and files are yours. No ongoing fees, no lock-in — total freedom.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-label">Get In Touch</div>
+    <h2>Ready to Build Your Website?</h2>
+    <p class="section-sub" style="margin:0 auto;">Reach out today and let's get started. It's just $100 and we'll handle the rest.</p>
+  </div>
+
+  <div class="contact-card reveal">
+    <p style="color:var(--muted); margin-bottom:.5rem;">Contact us directly — we'd love to hear about your project.</p>
+    <div class="contact-methods">
+      <a href="mailto:stefangodinez5@gmail.com" class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Email Us</div>
+          <div class="contact-value">stefangodinez5@gmail.com</div>
+        </div>
+      </a>
+      <a href="tel:+16309140386" class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-label">Call or Text</div>
+          <div class="contact-value">630-914-0386</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2025 <span>Pixel Forge</span>. All rights reserved. | Crafted with ❤️ in Illinois</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
